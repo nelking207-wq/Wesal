@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wesal — وصال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #000000;
+    --white: #ffffff;
+    --gray-100: #f5f5f5;
+    --gray-200: #e0e0e0;
+    --gray-400: #9e9e9e;
+    --gray-600: #555555;
+    --gray-800: #1a1a1a;
+    --gray-900: #0d0d0d;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── Custom cursor ── */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--white);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+    mix-blend-mode: difference;
+  }
+
+  /* ── Noise overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.6;
+  }
+
+  /* ── TOP BAR ── */
+  .top-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 101;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 20px;
+    background: rgba(0,0,0,0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .top-bar-line {
+    width: 22px; height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    opacity: 0.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 20px; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px);
+    background: rgba(0,0,0,0.7);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* Language Toggle */
+  .lang-toggle {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.07);
+    border-radius: 100px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .lang-toggle span {
+    cursor: pointer;
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--gray-400);
+    transition: all 0.25s ease;
+    font-family: 'Syne', sans-serif;
+  }
+  .lang-toggle span.active {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  /* WhatsApp Button */
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 100px;
+    background: #25D366;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    font-family: 'Tajawal', sans-serif;
+    white-space: nowrap;
+  }
+  .btn-whatsapp:hover { background: #1ebe5d; transform: translateY(-1px); }
+  .btn-whatsapp svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 140px 24px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: pulse-ring 6s ease-in-out infinite;
+  }
+  .hero-ring:nth-child(1) { width: 400px; height: 400px; animation-delay: 0s; }
+  .hero-ring:nth-child(2) { width: 650px; height: 650px; animation-delay: 1s; }
+  .hero-ring:nth-child(3) { width: 900px; height: 900px; animation-delay: 2s; }
+
+  @keyframes pulse-ring {
+    0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+    50%       { opacity: 0.08; transform: translate(-50%, -50%) scale(1.04); }
+  }
+
+  .hero-logo-img {
+    width: 220px;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1s ease both;
+    filter: brightness(0) invert(1);
+  }
+
+  .hero-tagline {
+    font-size: clamp(38px, 7vw, 80px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1s ease 0.15s both;
+  }
+
+  .hero-tagline .en { font-family: 'Syne', sans-serif; display: block; }
+  .hero-tagline .ar { font-family: 'Tajawal', sans-serif; font-weight: 700; display: block; font-size: 0.82em; color: var(--gray-400); margin-top: 8px; }
+
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 17px;
+    color: var(--gray-400);
+    max-width: 500px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1s ease 0.3s both;
+  }
+  .hero-sub .ar { font-size: 15px; color: var(--gray-600); margin-top: 6px; }
+
+  .hero-cta {
+    margin-top: 48px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1s ease 0.45s both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-family: 'Tajawal', sans-serif;
+    cursor: pointer;
+    border: none;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary {
+    background: var(--white);
+    color: var(--black);
+  }
+  .btn-primary:hover { background: var(--gray-200); transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.06); transform: translateY(-2px); }
+
+  .btn svg { width: 18px; height: 18px; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray-600);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: fadeUp 1s ease 0.9s both;
+  }
+  .hero-scroll .line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+    animation: scroll-line 2s ease-in-out infinite;
+  }
+  @keyframes scroll-line {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); transform-origin: top; }
+    50%       { opacity: 1; transform: scaleY(1.3); }
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.15), transparent);
+    margin: 0 auto;
+  }
+
+  /* ── SECTION ── */
+  section {
+    padding: 100px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    margin-bottom: 20px;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .section-title .ar {
+    font-size: 0.75em;
+    color: var(--gray-400);
+    font-weight: 500;
+    letter-spacing: 0;
+    display: block;
+    margin-top: 8px;
+  }
+
+  /* ── FEATURES ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    margin-top: 60px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .feature-card {
+    padding: 44px 36px;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .feature-card:hover { background: rgba(255,255,255,0.03); }
+  .feature-card:hover::before { opacity: 1; }
+
+  .feature-icon {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    font-size: 20px;
+  }
+
+  .feature-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-family: 'Syne', sans-serif;
+  }
+  .feature-title-ar {
+    font-size: 15px;
+    color: var(--gray-400);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .feature-desc {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.8;
+  }
+  .feature-desc-ar {
+    font-size: 13px;
+    color: rgba(255,255,255,0.2);
+    line-height: 1.8;
+    margin-top: 6px;
+  }
+
+  /* ── STATS ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-top: 80px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .stat-block {
+    padding: 48px 36px;
+    background: var(--black);
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 800;
+    letter-spacing: -2px;
+  }
+  .stat-label { font-size: 13px; color: var(--gray-600); margin-top: 6px; }
+  .stat-label-ar { font-size: 12px; color: rgba(255,255,255,0.15); margin-top: 2px; }
+
+  /* ── BETA BANNER ── */
+  .beta-section {
+    padding: 100px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .beta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 300px;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .beta-badge {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 6px 20px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 32px;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .beta-title {
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    max-width: 700px;
+    margin: 0 auto 12px;
+  }
+  .beta-title .ar {
+    font-size: 0.7em;
+    color: var(--gray-400);
+    font-weight: 500;
+    letter-spacing: 0;
+    display: block;
+    margin-top: 10px;
+  }
+
+  .beta-sub {
+    font-size: 15px;
+    color: var(--gray-600);
+    margin: 20px auto 40px;
+    max-width: 460px;
+    line-height: 1.8;
+  }
+
+  /* ── EVENT CARD ── */
+  .event-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 20px 32px;
+    margin-top: 24px;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(10px);
+  }
+  .event-dot {
+    width: 10px; height: 10px;
+    background: var(--white);
+    border-radius: 50%;
+    animation: blink 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+  .event-info { text-align: right; }
+  .event-name { font-size: 16px; font-weight: 700; }
+  .event-name-ar { font-size: 13px; color: var(--gray-400); margin-top: 2px; }
+  .event-detail { font-size: 12px; color: var(--gray-600); margin-top: 6px; }
+
+  /* ── DOWNLOAD ── */
+  .download-section {
+    padding: 80px 24px 120px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .download-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .store-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 32px 36px;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: var(--white);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .store-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.03);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .store-card:hover::after { opacity: 1; }
+  .store-card:hover { border-color: rgba(255,255,255,0.2); }
+
+  .store-icon {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 26px;
+  }
+
+  .store-label { font-size: 11px; color: var(--gray-600); letter-spacing: 1px; text-transform: uppercase; font-family: 'Syne', sans-serif; }
+  .store-name { font-size: 20px; font-weight: 700; margin-top: 2px; font-family: 'Syne', sans-serif; }
+  .store-name-ar { font-size: 13px; color: var(--gray-400); margin-top: 2px; }
+
+  .store-arrow {
+    margin-right: auto;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+  .store-card:hover .store-arrow {
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--black);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-logo { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; }
+  .footer-copy { font-size: 12px; color: var(--gray-600); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE — Mobile First ── */
+  @media (max-width: 768px) {
+
+    /* Hide desktop cursor on touch devices */
+    .cursor, .cursor-ring { display: none; }
+    body { cursor: auto; }
+
+    /* TOP BAR */
+    .top-bar { padding: 7px 16px; }
+
+    /* NAV */
+    nav {
+      top: 26px;
+      padding: 12px 16px;
+    }
+    .nav-logo img { height: 44px !important; }
+    .nav-right { gap: 8px; }
+    .lang-toggle span { padding: 4px 10px; font-size: 11px; }
+    .btn-whatsapp { padding: 7px 12px; font-size: 12px; gap: 5px; }
+    .btn-whatsapp svg { width: 14px; height: 14px; }
+
+    /* HERO */
+    .hero {
+      padding: 120px 20px 80px;
+      min-height: 100svh;
+    }
+    .hero-ring:nth-child(1) { width: 260px; height: 260px; }
+    .hero-ring:nth-child(2) { width: 380px; height: 380px; }
+    .hero-ring:nth-child(3) { width: 500px; height: 500px; }
+    .hero-bg-circle { width: 320px; height: 320px; }
+
+    .hero-logo-img { width: 140px; margin-bottom: 32px; }
+
+    .hero-tagline {
+      font-size: clamp(30px, 9vw, 48px);
+      letter-spacing: -1px;
+    }
+
+    .hero-sub { font-size: 15px; margin-top: 20px; }
+
+    .hero-cta {
+      margin-top: 32px;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .btn {
+      width: 100%;
+      max-width: 320px;
+      justify-content: center;
+      padding: 14px 24px;
+      font-size: 14px;
+    }
+
+    .hero-scroll { bottom: 24px; }
+
+    /* SECTIONS */
+    section { padding: 64px 20px; }
+
+    .section-title { font-size: clamp(24px, 7vw, 36px); letter-spacing: -0.5px; }
+
+    /* FEATURES GRID — 1 column on mobile */
+    .features-grid {
+      grid-template-columns: 1fr;
+      margin-top: 36px;
+    }
+    .feature-card { padding: 28px 24px; }
+
+    /* STATS */
+    .stats-row {
+      grid-template-columns: 1fr;
+      margin-top: 48px;
+    }
+    .stat-block { padding: 32px 24px; }
+    .stat-num { font-size: clamp(32px, 10vw, 48px); }
+
+    /* BETA SECTION */
+    .beta-section { padding: 64px 20px; }
+    .beta-title { font-size: clamp(26px, 8vw, 44px); letter-spacing: -1px; }
+    .beta-sub { font-size: 14px; }
+    .event-card {
+      flex-direction: column;
+      text-align: center;
+      padding: 20px 20px;
+      gap: 12px;
+      width: 100%;
+      max-width: 320px;
+    }
+    .event-info { text-align: center; }
+
+    /* DOWNLOAD */
+    .download-section { padding: 48px 20px 80px; }
+    .download-grid { grid-template-columns: 1fr; gap: 2px; }
+    .store-card { padding: 20px; gap: 14px; }
+    .store-icon { width: 44px; height: 44px; font-size: 22px; }
+    .store-name { font-size: 17px; }
+
+    /* FOOTER */
+    footer {
+      padding: 28px 20px;
+      flex-direction: column;
+      text-align: center;
+      gap: 12px;
+    }
+  }
+
+  /* Extra small phones (< 375px) */
+  @media (max-width: 374px) {
+    .btn-whatsapp span { display: none; }
+    .hero-tagline { font-size: 26px; }
+    .nav-logo img { height: 36px !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-line"></div>
+  <div class="top-bar-line"></div>
+  <div class="top-bar-line"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><img src="logo.png" alt="Wesal" style="height:82px;filter:brightness(0) invert(1);"></a>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <span class="active" id="btn-ar" onclick="setLang('ar')">AR</span>
+      <span id="btn-en" onclick="setLang('en')">EN</span>
+    </div>
+    <a href="https://wa.me/201554694495" target="_blank" class="btn-whatsapp">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <span class="txt-ar">تواصل معنا</span>
+      <span class="txt-en" style="display:none;">Connect</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-bg-circle"></div>
+
+  <img src="logo.png" alt="Wesal" class="hero-logo-img">
+  <div id="logo-text" style="display:none;font-family:'Syne',sans-serif;font-size:52px;font-weight:800;margin-bottom:48px;letter-spacing:-2px;">wesal</div>
+
+  <h1 class="hero-tagline">
+    <span class="en">The Future of<br>Social Connection</span>
+    <span class="ar">مستقبل التواصل الاجتماعي</span>
+  </h1>
+
+  <p class="hero-sub">
+    Simple, fast, and built for what's next.
+    <span class="ar">بسيط، سريع، وصُنع للمستقبل</span>
+  </p>
+
+  <div class="hero-cta">
+    <a href="wesal.apk" download class="btn btn-primary">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      Download Now — حمّل الآن
+    </a>
+    <a href="#features" class="btn btn-secondary">
+      Learn More — اعرف أكتر
+    </a>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="reveal">
+    <div class="section-label">Features — المميزات</div>
+    <h2 class="section-title">
+                                                                             Built different
+      <span class="ar">مختلف من الأساس</span>
+    </h2>
+  </div>
+
+  <div class="features-grid reveal">
+
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <div class="feature-title">Real-time Messaging</div>
+      <div class="feature-title-ar">رسائل فورية</div>
+      <div class="feature-desc">Instant, fluid conversations with no lag. Just you and the people that matter.</div>
+      <div class="feature-desc-ar">محادثات لحظية وسلسة بدون أي تأخير</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">👥</div>
+      <div class="feature-title">Smart Groups</div>
+      <div class="feature-title-ar">مجموعات ذكية</div>
+      <div class="feature-desc">Create and manage communities with powerful admin tools built for real use.</div>
+      <div class="feature-desc-ar">أنشئ مجتمعات وأدرها بأدوات قوية ومتكاملة</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">Privacy First</div>
+      <div class="feature-title-ar">الخصوصية أولاً</div>
+      <div class="feature-desc">Your data stays yours. End-to-end security on everything you share.</div>
+      <div class="feature-desc-ar">بياناتك ملكك، أمان كامل على كل ما تشاركه</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">Blazing Fast</div>
+      <div class="feature-title-ar">سرعة لا تُصدق</div>
+      <div class="feature-desc">Lightweight and optimized — works great even on slower connections.</div>
+      <div class="feature-desc-ar">خفيف ومحسّن يعمل بشكل مثالي حتى مع الإنترنت البطيء</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <div class="feature-title">Clean Interface</div>
+      <div class="feature-title-ar">واجهة نظيفة</div>
+      <div class="feature-desc">Distraction-free design that feels natural from the first tap.</div>
+      <div class="feature-desc-ar">تصميم بلا تشتيت، طبيعي من أول لمسة</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🌐</div>
+      <div class="feature-title">Arabic & English</div>
+      <div class="feature-title-ar">عربي وإنجليزي</div>
+      <div class="feature-desc">Fully localized for Arabic speakers — RTL layout, native feel.</div>
+      <div class="feature-desc-ar">دعم كامل للعربية مع تخطيط RTL وشعور أصيل</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS -->
+<div style="max-width:1100px;margin:0 auto;padding:0 24px;">
+  <div class="stats-row reveal">
+    <div class="stat-block">
+      <div class="stat-num">Beta</div>
+      <div class="stat-label">First Release</div>
+      <div class="stat-label-ar">الإصدار الأول</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Available at Azex 26</div>
+      <div class="stat-label-ar">متاح في Azex 26</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Connections</div>
+      <div class="stat-label-ar">لا حدود للتواصل</div>
+    </div>
+  </div>
+</div>
+
+<!-- BETA BANNER -->
+<div class="beta-section">
+  <div class="reveal">
+    <div class="beta-badge">Beta Launch — إطلاق تجريبي</div>
+    <h2 class="beta-title">
+      First time.First look
+      <span class="ar">أول مرة.أول نظرة</span>
+    </h2>
+    <p class="beta-sub">
+      Wesal Beta is launching exclusively at Azex 26 for 24 hours.<br>
+      <span style="color:rgba(255,255,255,0.25);font-size:0.9em;">وصال بيتا بشكل حصري في Azex 26 لمدة ٢٤ ساعة</span>
+    </p>
+
+    <div class="event-card">
+      <div class="event-dot"></div>
+      <div class="event-info">
+        <div class="event-name">📍 Azex 26</div>
+        <div class="event-name-ar">الحدث الحصري</div>
+        <div class="event-detail">⏳ 24 Hours Only — ٢٤ ساعة فقط</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><img src="logo.png" alt="Wesal" style="height:24px;filter:brightness(0) invert(1);"></div>
+  <div class="footer-copy">© 2026 Wesal. All rights reserved — جميع الحقوق محفوظة</div>
+</footer>
+
+<script>
+  // ── Cursor ──
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+  });
+
+  (function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animateRing);
+  })();
+
+  document.querySelectorAll('a, button, .btn, .store-card, .nav-lang span').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '6px'; cursor.style.height = '6px';
+      ring.style.width = '60px'; ring.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px'; cursor.style.height = '10px';
+      ring.style.width = '40px'; ring.style.height = '40px';
+    });
+  });
+
+  // ── Scroll reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+
+  // ── Lang toggle ──
+  function setLang(lang) {
+    // Toggle buttons
+    document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+    // Show/hide Arabic text
+    document.querySelectorAll('.txt-ar').forEach(el => el.style.display = lang === 'ar' ? '' : 'none');
+    document.querySelectorAll('.txt-en').forEach(el => el.style.display = lang === 'en' ? '' : 'none');
+
+    // Show/hide bilingual elements
+    document.querySelectorAll('.ar').forEach(el => el.style.display = lang === 'ar' ? '' : 'none');
+
+    // Flip page direction
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }
+
+  // ── Smooth scroll ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        e.preventDefault();
+        document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
