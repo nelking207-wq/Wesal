@@ -610,112 +610,46 @@
 
   /* ── RESPONSIVE — Mobile First ── */
   @media (max-width: 768px) {
-
-    /* Hide desktop cursor on touch devices */
     .cursor, .cursor-ring { display: none; }
     body { cursor: auto; }
-
-    /* TOP BAR */
     .top-bar { padding: 7px 16px; }
-
-    /* NAV */
-    nav {
-      top: 26px;
-      padding: 12px 16px;
-    }
+    nav { top: 26px; padding: 12px 16px; }
     .nav-logo img { height: 44px !important; }
     .nav-right { gap: 8px; }
     .lang-toggle span { padding: 4px 10px; font-size: 11px; }
     .btn-whatsapp { padding: 7px 12px; font-size: 12px; gap: 5px; }
     .btn-whatsapp svg { width: 14px; height: 14px; }
-
-    /* HERO */
-    .hero {
-      padding: 120px 20px 80px;
-      min-height: 100svh;
-    }
+    .hero { padding: 120px 20px 80px; min-height: 100svh; }
     .hero-ring:nth-child(1) { width: 260px; height: 260px; }
     .hero-ring:nth-child(2) { width: 380px; height: 380px; }
     .hero-ring:nth-child(3) { width: 500px; height: 500px; }
     .hero-bg-circle { width: 320px; height: 320px; }
-
     .hero-logo-img { width: 140px; margin-bottom: 32px; }
-
-    .hero-tagline {
-      font-size: clamp(30px, 9vw, 48px);
-      letter-spacing: -1px;
-    }
-
+    .hero-tagline { font-size: clamp(30px, 9vw, 48px); letter-spacing: -1px; }
     .hero-sub { font-size: 15px; margin-top: 20px; }
-
-    .hero-cta {
-      margin-top: 32px;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-    }
-    .btn {
-      width: 100%;
-      max-width: 320px;
-      justify-content: center;
-      padding: 14px 24px;
-      font-size: 14px;
-    }
-
+    .hero-cta { margin-top: 32px; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+    .btn { width: 100%; max-width: 320px; justify-content: center; padding: 14px 24px; font-size: 14px; }
     .hero-scroll { bottom: 24px; }
-
-    /* SECTIONS */
     section { padding: 64px 20px; }
-
     .section-title { font-size: clamp(24px, 7vw, 36px); letter-spacing: -0.5px; }
-
-    /* FEATURES GRID — 1 column on mobile */
-    .features-grid {
-      grid-template-columns: 1fr;
-      margin-top: 36px;
-    }
+    .features-grid { grid-template-columns: 1fr; margin-top: 36px; }
     .feature-card { padding: 28px 24px; }
-
-    /* STATS */
-    .stats-row {
-      grid-template-columns: 1fr;
-      margin-top: 48px;
-    }
+    .stats-row { grid-template-columns: 1fr; margin-top: 48px; }
     .stat-block { padding: 32px 24px; }
     .stat-num { font-size: clamp(32px, 10vw, 48px); }
-
-    /* BETA SECTION */
     .beta-section { padding: 64px 20px; }
     .beta-title { font-size: clamp(26px, 8vw, 44px); letter-spacing: -1px; }
     .beta-sub { font-size: 14px; }
-    .event-card {
-      flex-direction: column;
-      text-align: center;
-      padding: 20px 20px;
-      gap: 12px;
-      width: 100%;
-      max-width: 320px;
-    }
+    .event-card { flex-direction: column; text-align: center; padding: 20px 20px; gap: 12px; width: 100%; max-width: 320px; }
     .event-info { text-align: center; }
-
-    /* DOWNLOAD */
     .download-section { padding: 48px 20px 80px; }
     .download-grid { grid-template-columns: 1fr; gap: 2px; }
     .store-card { padding: 20px; gap: 14px; }
     .store-icon { width: 44px; height: 44px; font-size: 22px; }
     .store-name { font-size: 17px; }
-
-    /* FOOTER */
-    footer {
-      padding: 28px 20px;
-      flex-direction: column;
-      text-align: center;
-      gap: 12px;
-    }
+    footer { padding: 28px 20px; flex-direction: column; text-align: center; gap: 12px; }
   }
 
-  /* Extra small phones (< 375px) */
   @media (max-width: 374px) {
     .btn-whatsapp span { display: none; }
     .hero-tagline { font-size: 26px; }
@@ -773,8 +707,8 @@
   </p>
 
   <div class="hero-cta">
-    <a href="wesal.apk" download class="btn btn-primary">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+    <a href="https://github.com/nelking207-wq/Wesal/releases/latest/download/app-release.apk" download class="btn btn-primary">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 4h14v-2H5v2z"/></svg>
       Download Now — حمّل الآن
     </a>
     <a href="#features" class="btn btn-secondary">
@@ -795,7 +729,7 @@
   <div class="reveal">
     <div class="section-label">Features — المميزات</div>
     <h2 class="section-title">
-                                                                             Built different
+      Built different
       <span class="ar">مختلف من الأساس</span>
     </h2>
   </div>
@@ -835,11 +769,11 @@
     </div>
 
     <div class="feature-card">
-      <div class="feature-icon">🎨</div>
-      <div class="feature-title">Clean Interface</div>
-      <div class="feature-title-ar">واجهة نظيفة</div>
-      <div class="feature-desc">Distraction-free design that feels natural from the first tap.</div>
-      <div class="feature-desc-ar">تصميم بلا تشتيت، طبيعي من أول لمسة</div>
+      <div class="feature-icon">🤖</div>
+      <div class="feature-title">AI Assistant</div>
+      <div class="feature-title-ar">مساعد ذكاء اصطناعي</div>
+      <div class="feature-desc">Built-in AI chat with vision and voice support powered by Groq.</div>
+      <div class="feature-desc-ar">محادثة ذكاء اصطناعي مدمجة مع دعم الصور والصوت</div>
     </div>
 
     <div class="feature-card">
@@ -879,8 +813,8 @@
   <div class="reveal">
     <div class="beta-badge">Beta Launch — إطلاق تجريبي</div>
     <h2 class="beta-title">
-      First time.First look
-      <span class="ar">أول مرة.أول نظرة</span>
+      First time. First look
+      <span class="ar">أول مرة. أول نظرة</span>
     </h2>
     <p class="beta-sub">
       Wesal Beta is launching exclusively at Azex 26 for 24 hours.<br>
@@ -898,7 +832,6 @@
   </div>
 </div>
 
-<
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo"><img src="logo.png" alt="Wesal" style="height:24px;filter:brightness(0) invert(1);"></div>
@@ -950,18 +883,11 @@
 
   // ── Lang toggle ──
   function setLang(lang) {
-    // Toggle buttons
     document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
     document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-
-    // Show/hide Arabic text
     document.querySelectorAll('.txt-ar').forEach(el => el.style.display = lang === 'ar' ? '' : 'none');
     document.querySelectorAll('.txt-en').forEach(el => el.style.display = lang === 'en' ? '' : 'none');
-
-    // Show/hide bilingual elements
     document.querySelectorAll('.ar').forEach(el => el.style.display = lang === 'ar' ? '' : 'none');
-
-    // Flip page direction
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }
@@ -978,4 +904,4 @@
   });
 </script>
 </body>
-</html>
+     </html>
